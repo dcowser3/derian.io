@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derian Cowser</title>
+<meta name="claude:search" content="Personal website of a hospitality technology consultant and software engineer, set like a quiet editorial page in serif type on white. It opens with a first-person introduction, then a working menu review demo where you edit a sample menu and see redline corrections, followed by a written case study, services, background and email contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e6e6e6,#2a2a2a);--soft:light-dark(#f5f5f4,#1b1b1b);--link:light-dark(#1f3fbf,#8ea6ff);--paper:#fffefb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Newsreader,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+.col{max-width:680px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-block:28px;font:500 15px Inter,sans-serif;flex-wrap:wrap}
+header b{font-weight:600}
+header nav{display:flex;gap:22px}
+header nav a{color:var(--mute);text-decoration:none;padding:6px 0}
+header nav a:hover{color:var(--ink)}
+h1{font:400 clamp(34px,5vw,54px)/1.12 Newsreader,Georgia,serif;letter-spacing:-.015em;margin:clamp(40px,8vw,110px) 0 28px;max-width:16em}
+h2{font:500 15px Inter,sans-serif;margin:0 0 18px;color:var(--mute)}
+h3{font:500 24px/1.25 Newsreader,Georgia,serif;margin:0 0 8px}
+p{margin:0 0 1.1em}
+.intro .col p{font-size:20px}
+.intro .col p.now{font:16px/1.6 Inter,sans-serif;color:var(--mute);border-top:1px solid var(--rule);padding-top:16px;margin-top:36px}
+.now b{color:var(--ink);font-weight:500}
+section{padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--rule)}
+section.first{border-top:0;padding-top:24px}
+figure{margin:clamp(40px,6vw,72px) 0 0}
+figcaption{font:italic 16px Newsreader,serif;color:var(--mute);margin-top:14px;max-width:680px}
+/* app window */
+.app{border:1px solid var(--rule);border-radius:10px;background:var(--bg);overflow:hidden;font-family:Inter,sans-serif}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--soft);flex-wrap:wrap;font-size:14px}
+.bar .t{margin-right:auto;color:var(--mute)}
+.bar .t b{color:var(--ink);font-weight:500}
+.bar button{font:500 14px Inter;min-height:36px;padding:0 14px;border-radius:7px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.bar button:hover{border-color:var(--mute)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr)}
+.pane{padding:16px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:10px}
+.pane:last-child{border-right:0}
+.pane h4{margin:0;font:500 13px Inter;color:var(--mute);display:flex;justify-content:space-between}
+.doc{background:var(--paper);color:#1a1a1a;border:1px solid #ecebe6;border-radius:6px;padding:20px;font:15px/1.75 Newsreader,Georgia,serif;flex:1;min-height:330px}
+textarea.doc{width:100%;resize:vertical;outline:none;white-space:pre;overflow:auto}
+.out .h{font:600 12px Inter;letter-spacing:.03em;color:#777;margin-top:12px}
+.out .h:first-child{margin-top:0}
+.out div{white-space:pre-wrap}
+del{color:#b3261e;text-decoration-thickness:1.5px}
+ins{color:#11703f;text-decoration:underline 1.5px}
+mark.crit{background:none;color:#b3261e;border:1px solid #e9b4ae;border-radius:4px;padding:0 5px;font:500 12px Inter;margin-left:6px}
+.log{font:12.5px/1.75 "IBM Plex Mono",ui-monospace,monospace;color:var(--mute);border:1px solid var(--rule);border-radius:6px;padding:10px 12px}
+.log p{margin:0;display:flex;gap:8px}
+.log p.d b{color:#2e8b57}.log p b{color:var(--rule);font-weight:400}.log p.r b{color:var(--ink)}
+.issues{display:flex;flex-direction:column;max-height:290px;overflow:auto;font-size:14px;line-height:1.45}
+.iss{padding:9px 0;border-bottom:1px solid var(--rule)}
+.iss b{display:block;font-weight:500}
+.iss small{color:var(--mute);font-size:13px}
+.iss.c b{color:#b3261e}
+.summary{font:500 15px Inter}
+.summary .st{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.st.block{color:#b3261e}.st.pass{color:#2e8b57}
+/* case */
+.case{display:grid;grid-template-columns:minmax(0,220px) minmax(0,680px);gap:clamp(24px,6vw,80px)}
+.case aside{font:14px/1.6 Inter,sans-serif;color:var(--mute)}
+.case aside dl{margin:0}.case aside dt{color:var(--ink);font-weight:500;margin-top:14px}.case aside dt:first-child{margin-top:0}.case aside dd{margin:0}
+.case h3{margin-top:36px}
+.case h3:first-of-type{margin-top:0}
+ol.pipe{list-style:none;padding:0;margin:20px 0 8px;font:15px/1.5 Inter,sans-serif;border-top:1px solid var(--rule)}
+ol.pipe li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+ol.pipe li b{font-weight:500}
+ol.pipe li span{color:var(--mute)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;max-width:900px}
+.svc p{color:var(--mute);font-size:17px;margin:0}
+.tl{list-style:none;padding:0;margin:0;max-width:680px;border-top:1px solid var(--rule)}
+.tl li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.tl small{font:14px Inter;color:var(--mute);padding-top:4px}
+.tl p{margin:0;color:var(--mute);font-size:17px}
+.tl b{font-weight:500}
+.contact p{font-size:clamp(24px,3vw,32px);line-height:1.3;max-width:20em}
+footer{font:14px Inter;color:var(--mute);padding-block:28px 40px;border-top:1px solid var(--rule)}
+@media(max-width:960px){.panes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pane.p3{grid-column:1/-1;border-top:1px solid var(--rule);border-right:0}}
+@media(max-width:760px){.case,.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.panes{grid-template-columns:minmax(0,1fr)}.pane{border-right:0;border-bottom:1px solid var(--rule)}.doc{min-height:0}textarea.doc{height:290px;flex:none}ol.pipe li,.tl li{grid-template-columns:minmax(0,1fr);gap:2px}header nav{gap:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><b>Derian Cowser</b><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+
+<section class="first intro">
+<h1>I went to hotel school, became a software engineer, and now I build the tools restaurant groups run on.</h1>
+<div class="col">
+<p>Most of the people running restaurants are drowning in work that software should be doing: menus passed around as Word documents, approvals chased over email, the same data typed into four systems. I spend time with the team, find the part that hurts the most, and build something that takes it off their plate.</p>
+<p>I write the code myself, I put it into production, and I stay on to run it.</p>
+<p class="now"><b>Currently</b> running MenuManager, a menu review and approval system approved for 22 restaurant locations in the US, the Caribbean, Europe and the Middle East.</p>
+</div>
+
+<figure>
+<div class="app" role="region" aria-label="Interactive menu review demo">
+<div class="bar"><span class="t"><b>Menu review</b> &nbsp;Winter dinner menu, draft 2</span><button id="run" type="button">Run review</button></div>
+<div class="panes">
+<div class="pane"><h4><span>Chef's draft</span><span>Edit me</span></h4>
+<textarea class="doc" id="menu" spellcheck="false" aria-label="Chef's menu draft">STARTERS
+Burrata, heirloom tomato, pistacio pesto 18
+Beef carpacio, parmesean, wild arugula 22
+Guacamole, jalepeno, toasted pepitas
+Cesar salad, white anchovy, brioche crouton 16
+
+MAINS
+Grilled branzino, charred brocoli, lemon 38
+Short rib, mole negro, sesame $41
+
+DESSERT
+Tres leches, espresso cream 12
+tirimisu, mascarpone, cocoa 13</textarea>
+</div>
+<div class="pane"><h4><span>With corrections</span><span id="cnt"></span></h4><div class="doc out" id="out" aria-live="polite"></div></div>
+<div class="pane p3"><div class="summary"><span id="verdict">Reviewing</span><span class="st" id="st"></span></div><div class="log" id="log"></div><div class="issues" id="iss"></div></div>
+</div>
+</div>
+<figcaption>A small version of the review step in MenuManager. Change the sample menu on the left and it re-checks as you type. The real system uses a two-tier AI review, a correction dictionary it learns from approvals, and a person who signs off.</figcaption>
+</figure>
+</section>
+
+<section id="work">
+<h2>Selected work</h2>
+<div class="case">
+<aside><dl><dt>MenuManager</dt><dd>2025 to now</dd><dt>Role</dt><dd>Sole engineer: discovery, design, build, deployment, support</dd><dt>Built with</dt><dd>Node.js, TypeScript, Python, Postgres, OpenAI, Microsoft Graph, ClickUp, Docker</dd><dt>Link</dt><dd><a href="https://menumanager.info">menumanager.info</a></dd></dl></aside>
+<div>
+<h3>The problem</h3>
+<p>At Richard Sandoval Hospitality, chefs were redlining Word documents by hand and emailing them between kitchens and the marketing team. Typos and missing prices made it to the designers, approvals stalled in inboxes, and nobody was confident which file was the latest.</p>
+<h3>What I built</h3>
+<p>A system that keeps the chefs in the tool they already use and handles everything around it:</p>
+<ol class="pipe">
+<li><b>Upload</b><span>The chef uploads their Word menu. Tracked changes and project details are read automatically.</span></li>
+<li><b>Check</b><span>Lines that changed since the last approved version go through a two-tier AI review. A missing price blocks submission; everything else is a suggestion.</span></li>
+<li><b>Approve</b><span>A named approver signs off in the team's existing project tool.</span></li>
+<li><b>Deliver</b><span>The approved, redlined file lands in the right SharePoint folder for that restaurant and service period.</span></li>
+<li><b>Learn</b><span>What reviewers change gets compared against what the AI suggested, and the rules improve from it.</span></li>
+</ol>
+<h3>Where it is now</h3>
+<p>It has been in daily use since spring 2026. There were 164 submissions in its first four months, and I estimate it saves a chef about 20 minutes of admin per menu. I still run it, including the unglamorous parts like moving delivery paths when someone renames a SharePoint folder.</p>
+</div>
+</div>
+</section>
+
+<section id="services">
+<h2>What I can help with</h2>
+<div class="svc">
+<div><h3>Workflow automation</h3><p>Menu approvals, event and BEO checks, SOP rollouts: anything that currently lives in email threads and spreadsheets.</p></div>
+<div><h3>AI where it actually saves time</h3><p>Reviewing documents, pulling data out of them, drafting. Always with a person approving the result.</p></div>
+<div><h3>Connecting the tools you already pay for</h3><p>Microsoft 365, project management, reservations and POS, so information is entered once.</p></div>
+<div><h3>Custom internal tools</h3><p>When nothing off the shelf fits your brand standards or your team, I build it and run it.</p></div>
+</div>
+</section>
+
+<section id="about">
+<h2>Background</h2>
+<ul class="tl">
+<li><small>2022</small><div><b>Cornell Nolan School of Hotel Administration</b><p>Hospitality operations, finance and real estate.</p></div></li>
+<li><small>After Cornell</small><div><b>Real estate finance</b><p>How owners and operators measure a property.</p></div></li>
+<li><small>Then</small><div><b>Software engineer</b><p>Building production systems in financial services.</p></div></li>
+<li><small>Now</small><div><b>Hospitality technology</b><p>MenuManager, and helping operators find where software can give their teams time back.</p></div></li>
+</ul>
+</section>
+
+<section id="contact" class="contact">
+<h2>Contact</h2>
+<p>If there's a part of your operation that eats hours every week, I'd like to hear about it. Email me at <a href="mailto:derian@derian.io">derian@derian.io</a> or connect with me on <a href="https://www.linkedin.com/in/derian/">LinkedIn</a>.</p>
+</section>
+
+<footer>© 2026 Derian Cowser</footer>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dict={pistacio:"pistachio",carpacio:"carpaccio",parmesean:"parmesan",jalepeno:"jalapeño",cesar:"Caesar",brocoli:"broccoli",tirimisu:"tiramisu",mozarella:"mozzarella",expresso:"espresso",vinyards:"vineyards",cappucino:"cappuccino",fettucine:"fettuccine",proscuitto:"prosciutto",bechamel:"béchamel",creme:"crème",brulee:"brûlée",saute:"sauté",aoili:"aioli",calimari:"calamari",cabernet:"Cabernet",chipolte:"chipotle",chorizzo:"chorizo",quinoa:"quinoa"};
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function review(text){
+  const lines=text.split("\n"),out=[],iss=[];
+  const hasDollar=lines.some(l=>/\$\d/.test(l)),plain=lines.some(l=>/[^$\d]\d+(\.\d\d)?\s*$/.test(l));
+  lines.forEach((raw,n)=>{
+    const l=raw.trimEnd();
+    if(!l.trim()){out.push("");return;}
+    if(/^[A-Z &'-]+$/.test(l.trim())){out.push(`<span class="h">${esc(l.trim())}</span>`);return;}
+    const m=l.match(/^(.*?)(\s*)(\$?)(\d+(?:\.\d\d)?)\s*$/);
+    let body=m?m[1]:l,price=m?m[4]:null,dollar=m?m[3]:"";
+    let html="";
+    const parts=body.split(/(\s+)/);
+    parts.forEach((w,i)=>{
+      if(/^\s+$/.test(w)){
+        if(w.length>1){html+=`<del>${"·".repeat(w.length)}</del> `;iss.push({c:0,t:"Double space",d:`Line ${n+1}: extra spacing removed`});}
+        else html+=w;return;}
+      const core=w.replace(/[^A-Za-zÀ-ÿ]/g,""),tail=w.slice(core.length),key=core.toLowerCase();
+      let fix=dict[key]&&dict[key]!==key?dict[key]:null;
+      if(fix&&core[0]===core[0].toUpperCase()&&fix[0]===fix[0].toLowerCase())fix=fix[0].toUpperCase()+fix.slice(1);
+      if(!fix&&i===0&&core&&core[0]!==core[0].toUpperCase()){fix=core[0].toUpperCase()+core.slice(1);if(dict[key])fix=dict[key][0].toUpperCase()+dict[key].slice(1);iss.push({c:0,t:"Capitalization",d:`"${core}" should start with a capital`});}
+      else if(fix)iss.push({c:0,t:"Spelling",d:`"${core}" → "${fix}"`});
+      if(i===0&&fix&&dict[key]&&core[0]!==core[0].toUpperCase()){}
+      html+=fix?`<del>${esc(core)}</del><ins>${esc(fix)}</ins>${esc(tail)}`:esc(w);
+    });
+    if(price){
+      if(dollar&&!hasDollar||dollar&&plain){html+=` <del>$</del>${esc(price)}`;iss.push({c:0,t:"Price format",d:`Line ${n+1}: "$" removed to match the rest of the menu`});}
+      else html+=" "+esc(price);
+    }else{html+=`<mark class="crit">missing price</mark>`;iss.push({c:1,t:"Missing price",d:`"${body.split(",")[0].trim()}" has no price. Blocks submission.`});}
+    out.push(html);
+  });
+  return{html:out.map(h=>`<div>${h||"&nbsp;"}</div>`).join(""),iss};
+}
+const steps=["Parse document and tracked changes","Validate template and service period","Tier 1: quality check","Tier 2: corrections","Ready for chef review"];
+let tok=0;
+async function run(anim){
+  const my=++tok,r=review($("menu").value),log=$("log");
+  $("verdict").textContent="Reviewing";$("st").className="st";$("st").textContent="";
+  if(anim&&!reduce){
+    $("out").style.opacity=.35;$("iss").innerHTML="";
+    for(let i=0;i<steps.length;i++){
+      log.innerHTML=steps.map((s,j)=>`<p class="${j<i?"d":j===i?"r":""}"><b>${j<i?"✓":j===i?"›":"·"}</b>${s}</p>`).join("");
+      await new Promise(f=>setTimeout(f,380));if(my!==tok)return;
+    }
+  }
+  log.innerHTML=steps.map(s=>`<p class="d"><b>✓</b>${s}</p>`).join("");
+  $("out").style.opacity=1;$("out").innerHTML=r.html;
+  const crit=r.iss.filter(i=>i.c).length;
+  $("cnt").textContent=`${r.iss.length} issue${r.iss.length===1?"":"s"}`;
+  $("iss").innerHTML=r.iss.sort((a,b)=>b.c-a.c).map(i=>`<div class="iss${i.c?" c":""}"><b>${esc(i.t)}</b><small>${esc(i.d)}</small></div>`).join("")||`<div class="iss"><b>No issues found</b><small>Ready to send for approval.</small></div>`;
+  $("verdict").textContent=crit?`${crit} critical, ${r.iss.length-crit} auto-corrected`:`${r.iss.length} auto-corrected`;
+  $("st").className="st "+(crit?"block":"pass");$("st").textContent=crit?"Submission blocked":"Ready for approval";
+}
+let tm;
+$("menu").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>run(false),350);});
+$("run").addEventListener("click",()=>run(true));
+run(true);
+}
+</script>
+</body>
+</html>
